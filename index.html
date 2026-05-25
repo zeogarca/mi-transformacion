@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Transformación - Plan Premium</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: #1a1a1a;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .stat-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(102, 126, 234, 0.15);
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-unit {
+            font-size: 12px;
+            color: #999;
+            margin-top: 4px;
+        }
+        
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 28px;
+            color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .meal-card {
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+            border: 2px solid #e8ecf8;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .meal-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 12px 24px rgba(102, 126, 234, 0.15);
+            transform: translateY(-4px);
+        }
+        
+        .meal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .meal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+        
+        .meal-time {
+            font-size: 14px;
+            font-weight: 600;
+            color: #667eea;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: rgba(102, 126, 234, 0.1);
+            padding: 6px 12px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        
+        .meal-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-top: 8px;
+        }
+        
+        .meal-checkbox {
+            width: 28px;
+            height: 28px;
+            border: 2.5px solid #d2d2d7;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            background: white;
+            font-weight: bold;
+            color: transparent;
+        }
+        
+        .meal-checkbox:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+        
+        .meal-checkbox.checked {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: #667eea;
+            color: white;
+        }
+        
+        .meal-section {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(102, 126, 234, 0.1);
+        }
+        
+        .meal-section:first-of-type {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+        }
+        
+        .meal-section-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #667eea;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+        
+        .meal-item {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .meal-item:before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 18px;
+            line-height: 1;
+        }
+        
+        .supp-box {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe8cc 100%);
+            border-left: 4px solid #ff9500;
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 8px;
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .supp-box strong {
+            color: #ff7500;
+            display: block;
+            margin-bottom: 6px;
+        }
+        
+        .supp-none {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 4px solid #4caf50;
+            color: #2e7d32;
+            font-style: italic;
+        }
+        
+        .supp-none strong {
+            color: #2e7d32;
+        }
+        
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .progress-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        
+        .progress-metric {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .progress-metric:last-child {
+            margin-bottom: 0;
+        }
+        
+        .metric-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #999;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .metric-value {
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .metric-unit {
+            font-size: 11px;
+            color: #999;
+            margin-top: 4px;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+        }
+        
+        .chart-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #1a1a1a;
+        }
+        
+        .chart-wrapper {
+            position: relative;
+            height: 280px;
+        }
+        
+        .weight-input-section {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        input[type="date"],
+        input[type="number"] {
+            flex: 1;
+            padding: 14px 16px;
+            border: 2px solid #e8ecf8;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: #fafbff;
+        }
+        
+        input[type="date"]:focus,
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .btn-primary {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .history-list {
+            margin-top: 16px;
+            max-height: 250px;
+            overflow-y: auto;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 12px;
+        }
+        
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+        }
+        
+        .history-item:last-child {
+            border-bottom: none;
+        }
+        
+        .history-date {
+            color: #999;
+            font-weight: 600;
+        }
+        
+        .history-weight {
+            font-weight: 700;
+            color: #667eea;
+            min-width: 60px;
+            text-align: right;
+        }
+        
+        .history-change {
+            font-size: 12px;
+            margin-left: 12px;
+            min-width: 50px;
+            text-align: right;
+        }
+        
+        .change-positive {
+            color: #34c759;
+            font-weight: 600;
+        }
+        
+        .change-negative {
+            color: #ff3b30;
+            font-weight: 600;
+        }
+        
+        .meal-card.completed {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e8f5ff 100%);
+            border-color: #34c759;
+        }
+        
+        .meal-card.completed .meal-title {
+            color: #34c759;
+        }
+        
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 24px;
+            }
+            
+            .section {
+                padding: 24px;
+            }
+            
+            .progress-card {
+                padding: 24px;
+            }
+            
+            .header-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            
+            .stat-value {
+                font-size: 24px;
+            }
+            
+            .metric-value {
+                font-size: 32px;
+            }
+            
+            .meal-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <div class="logo">💪 Mi Transformación</div>
+            </div>
+            
+            <div class="header-stats">
+                <div class="stat-box">
+                    <div class="stat-label">Peso Actual</div>
+                    <div class="stat-value" id="headerWeight">108</div>
+                    <div class="stat-unit">kg</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Meta</div>
+                    <div class="stat-value" style="color: #34c759;">95</div>
+                    <div class="stat-unit">kg</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Perdidos</div>
+                    <div class="stat-value" id="headerProgress">0</div>
+                    <div class="stat-unit">kg</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Por Perder</div>
+                    <div class="stat-value" id="headerRemaining">13</div>
+                    <div class="stat-unit">kg</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="main-grid">
+            <section class="section">
+                <h2 class="section-title">📋 Tu Plan de Hoy</h2>
+                
+                <div class="meal-card" data-meal="breakfast">
+                    <div class="meal-header">
+                        <div>
+                            <div class="meal-time">07:30 AM</div>
+                            <div class="meal-title">Desayuno</div>
+                        </div>
+                        <div class="meal-checkbox" onclick="toggleMeal(this)">✓</div>
+                    </div>
+                    
+                    <div class="meal-section">
+                        <div class="meal-section-title">🍽️ Dieta</div>
+                        <div class="meal-item">3 huevos enteros + 3 claras de huevo (revueltos con espinacas u hongos)</div>
+                        <div class="meal-item">2 rebanadas de pan tostado integral</div>
+                        <div style="font-size: 12px; color: #999; margin-top: 8px; margin-left: 20px;">Alternativa: 1 taza de avena en hojuelas con canela</div>
+                    </div>
+                    
+                    <div class="meal-section">
+                        <div class="meal-section-title">💊 Suplementación</div>
+                        <div class="supp-box">
+                            <strong>Isotretinoína</strong>
+                            Requiere de la grasa de las yemas para absorberse correctamente
+                        </div>
+                        <div class="supp-box">
+                            <strong>Vitamina D3 + K2</strong>
+                            Vitaminas liposolubles - se absorben perfectamente con el desayuno
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="meal-card" data-meal="snack1">
+                    <div class="meal-header">
+                        <div>
+                            <div class="meal-time">11:30 AM</div>
+                            <div class="meal-title">Snack de Media Mañana</div>
+                        </div>
+                        <div class="meal-checkbox" onclick="toggleMeal(this)">✓</div>
+                    </div>
+                    
+                    <div class="meal-section">
+                        <div class="meal-section-title">🍽️ Dieta</div>
+                        <div class="meal-item">1 lata de atún en agua o 60g de pechuga de pavo</div>
+                        <div class="meal-item">1 manzana grande</div>
+                        <div class="meal-item">20g de almendras o cacahuates naturales (un puño)</div>
+                    </div>
+                    
+                    <div class="meal-section">
+                        <div class="meal-section-title">💊 Suplementación</div>
+                        <div class="supp-box supp-none">
+                            <strong>Ninguna</strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="meal-card" data-meal="lunch">
+                    <div class="meal-header">
+                        <div>
+                            <div class="meal-time">03:30 PM</div>
+                            <div class="meal-title">Comida Principal</div>
+                        </div>
+                        <div class="meal-checkbox" onclick="toggleMeal(this)">✓</div>
+                    </div>
+                    
+                    <div class="meal-section">
+                        <div class="meal-section-title">🍽️ Dieta</div>
+                        <div class="meal-item">220g de pechuga de pollo, res magra o filete de pescado</div>
+                        <div class="meal-item">150g de arroz ya cocido (~1/2 taza)</div>
+                        <div class="meal-item">1/2 aguacate mediano</div>
+                        <div class="meal-item">Plato generoso de brócoli o calabacitas al vapor</div>
+                    </div>
+                    
+                    <div class="meal-section">
+                        <div class="meal-section-title">💊 Suplementación</div>
+                        <div class="supp-box">
+                            <strong>Zinc (50mg)</strong>
+                            Tómalo inmediatamente después de terminar de comer. El estómago lleno evita náuseas
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="meal-card" data-meal="prewo">
+                    <div class="meal-header">
+                        <div>
+                            <div class="meal-time">06:00 PM</div>
+                            <div class="meal-title">Pre-Entrenamiento</div>
+                        </div>
+                        <div class="meal-checkbox" onclick="toggleMeal(this)">✓</div>
+                    </div>
+                    
+                    <div class="meal-section">
+                        <div class="meal-section-title">🍽️ Dieta</div>
+                        <div class="meal-item">1 plátano grande</div>
+                        <div class="meal-item">1 taza de café negro cargado (sin azúcar ni lácteos)</div>
+                    </div>
+                    
+                    <div class="meal-section">
+                        <div class="meal-section-title">💊 Suplementación</div>
+                        <div class="supp-box">
+                            <strong>Creatina (5g)</strong>
+                            Disuélvela en agua. Los carbohidratos del plátano elevan insulina naturalmente, optimizando absorción
+                        </div>
+                        <div style="background: rgba(102, 126, 234, 0.1); border-left: 4px solid #667eea; padding: 12px; border-radius: 8px; margin-top: 8px; font-size: 12px; color: #555;">
+                            💧 <strong>Durante entrenamiento:</strong> Bebe 1-1.5 litros de agua para mantener hidratación
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="meal-card" data-meal="dinner">
+                    <div class="meal-header">
+                        <div>
+                            <div class="meal-time">09:00 PM</div>
+                            <div class="meal-title">Cena</div>
+                        </div>
+                        <div class="meal-checkbox" onclick="toggleMeal(this)">✓</div>
+                    </div>
+                    
+                    <div class="meal-section">
+                        <div class="meal-section-title">🍽️ Dieta</div>
+                        <div class="meal-item">200g de pechuga de pollo o filete de pescado a la plancha</div>
+                        <div class="meal-item">Ensalada grande (lechuga, pepino, jitomate)</div>
+                        <div class="meal-item">1 cucharada de aceite de oliva + limón</div>
+                    </div>
+                    
+                    <div class="meal-section">
+                        <div class="meal-section-title">💊 Suplementación</div>
+                        <div class="supp-box supp-none">
+                            <strong>Ninguna</strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="meal-card" data-meal="sleep">
+                    <div class="meal-header">
+                        <div>
+                            <div class="meal-time">10:30 PM</div>
+                            <div class="meal-title">Antes de Dormir</div>
+                        </div>
+                        <div class="meal-checkbox" onclick="toggleMeal(this)">✓</div>
+                    </div>
+                    
+                    <div class="meal-section">
+                        <div class="meal-section-title">💊 Suplementación</div>
+                        <div class="supp-box">
+                            <strong>Citrato de Magnesio (400mg)</strong>
+                            Tómalo 30 min antes de acostarte. Relaja el sistema nervioso, mejora sueño profundo y optimiza producción de testosterona nocturna
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <div class="sidebar">
+                <div class="progress-card">
+                    <h3 class="section-title" style="margin-bottom: 20px;">📊 Tu Progreso</h3>
+                    
+                    <div class="progress-metric">
+                        <div class="metric-label">Peso Actual</div>
+                        <div class="metric-value" id="currentWeight">108</div>
+                        <div class="metric-unit">kg</div>
+                    </div>
+                    
+                    <div class="progress-metric">
+                        <div class="metric-label">Meta</div>
+                        <div class="metric-value" style="background: linear-gradient(135deg, #34c759 0%, #30b54a 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">95</div>
+                        <div class="metric-unit">kg</div>
+                    </div>
+                    
+                    <div class="progress-metric">
+                        <div class="metric-label">Por Perder</div>
+                        <div class="metric-value" id="remaining">13</div>
+                        <div class="metric-unit">kg</div>
+                    </div>
+                    
+                    <div class="progress-metric">
+                        <div class="metric-label">Perdidos</div>
+                        <div class="metric-value" id="progress">0</div>
+                        <div class="metric-unit">kg</div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h3 class="chart-title">Tu Transformación</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="progressChart" role="img" aria-label="Gráfico de progreso de peso"></canvas>
+                    </div>
+                </div>
+                
+                <div class="weight-input-section">
+                    <h3 class="chart-title">Registrar Peso</h3>
+                    <div class="input-group">
+                        <input type="date" id="weightDate" value="">
+                        <input type="number" id="weightValue" placeholder="Peso (kg)" step="0.1" min="80" max="120">
+                    </div>
+                    <button class="btn-primary" onclick="addWeight()" style="width: 100%;">Guardar Peso</button>
+                    
+                    <div class="history-list">
+                        <div id="weightHistory"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let weightLogs = JSON.parse(localStorage.getItem('weightLogs')) || [
+            { date: formatDate(new Date()), weight: 108 }
+        ];
+        
+        function formatDate(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+        
+        function toggleMeal(checkbox) {
+            const mealCard = checkbox.closest('.meal-card');
+            const isChecked = mealCard.classList.contains('completed');
+            
+            if (isChecked) {
+                mealCard.classList.remove('completed');
+                checkbox.textContent = '✓';
+            } else {
+                mealCard.classList.add('completed');
+                checkbox.textContent = '✓';
+            }
+        }
+        
+        function addWeight() {
+            const date = document.getElementById('weightDate').value;
+            const weight = parseFloat(document.getElementById('weightValue').value);
+            
+            if (!date || !weight) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+            
+            const existing = weightLogs.findIndex(log => log.date === date);
+            if (existing !== -1) {
+                weightLogs[existing].weight = weight;
+            } else {
+                weightLogs.push({ date, weight });
+            }
+            
+            weightLogs.sort((a, b) => new Date(a.date) - new Date(b.date));
+            localStorage.setItem('weightLogs', JSON.stringify(weightLogs));
+            
+            document.getElementById('weightValue').value = '';
+            updateDisplay();
+        }
+        
+        function updateDisplay() {
+            const current = weightLogs[weightLogs.length - 1].weight;
+            const lost = Math.max(0, (108 - current).toFixed(1));
+            const remaining = Math.max(0, (current - 95).toFixed(1));
+            
+            document.getElementById('currentWeight').textContent = current.toFixed(1);
+            document.getElementById('headerWeight').textContent = current.toFixed(1);
+            document.getElementById('progress').textContent = lost;
+            document.getElementById('headerProgress').textContent = lost;
+            document.getElementById('remaining').textContent = remaining;
+            document.getElementById('headerRemaining').textContent = remaining;
+            
+            updateChart();
+            updateHistory();
+        }
+        
+        function updateChart() {
+            const ctx = document.getElementById('progressChart');
+            if (window.myChart) {
+                window.myChart.destroy();
+            }
+            
+            const labels = weightLogs.map(log => log.date);
+            const data = weightLogs.map(log => log.weight);
+            
+            window.myChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Tu Peso',
+                        data: data,
+                        borderColor: '#667eea',
+                        backgroundColor: 'rgba(102, 126, 234, 0.08)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#667eea',
+                        pointBorderColor: '#fff',
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                        pointBorderWidth: 2
+                    }, {
+                        label: 'Meta',
+                        data: Array(data.length).fill(95),
+                        borderColor: '#34c759',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        pointRadius: 0,
+                        fill: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                font: { size: 12, weight: 600 },
+                                color: '#666',
+                                usePointStyle: true,
+                                padding: 15,
+                                boxWidth: 8
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: 90,
+                            max: 110,
+                            ticks: {
+                                font: { size: 12 },
+                                color: '#999'
+                            },
+                            grid: { color: 'rgba(0,0,0,0.05)' }
+                        },
+                        x: {
+                            ticks: {
+                                font: { size: 12 },
+                                color: '#999'
+                            },
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+        
+        function updateHistory() {
+            const container = document.getElementById('weightHistory');
+            const sortedLogs = [...weightLogs].reverse();
+            
+            let html = '';
+            for (let i = 0; i < sortedLogs.length; i++) {
+                const log = sortedLogs[i];
+                const prev = i > 0 ? sortedLogs[i + 1].weight : 108;
+                const change = (prev - log.weight).toFixed(1);
+                
+                let changeClass = '';
+                let changeText = '';
+                if (change > 0) {
+                    changeClass = 'change-positive';
+                    changeText = `↓ ${change}kg`;
+                } else if (change < 0) {
+                    changeClass = 'change-negative';
+                    changeText = `↑ ${Math.abs(change)}kg`;
+                } else {
+                    changeClass = 'change-positive';
+                    changeText = '—';
+                }
+                
+                html += `
+                    <div class="history-item">
+                        <span class="history-date">${log.date}</span>
+                        <span class="history-weight">${log.weight.toFixed(1)}kg</span>
+                        <span class="history-change ${changeClass}">${changeText}</span>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = html || '<div style="text-align: center; color: #999; padding: 16px; font-size: 12px;">Sin registros aún</div>';
+        }
+        
+        document.getElementById('weightDate').valueAsDate = new Date();
+        updateDisplay();
+    </script>
+</body>
+</html>
