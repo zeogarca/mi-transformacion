@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Transformación - Plan Premium</title>
+    <title>Mi Transformación - Sistema Integral</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
     <style>
         * {
@@ -11,20 +11,20 @@
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
             min-height: 100vh;
             color: #1a1a1a;
         }
-        
+
         .container {
             max-width: 1400px;
             margin: 0 auto;
             padding: 20px;
         }
-        
+
         header {
             background: white;
             border-radius: 20px;
@@ -33,14 +33,16 @@
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.8);
         }
-        
+
         .header-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 16px;
         }
-        
+
         .logo {
             font-size: 32px;
             font-weight: 700;
@@ -49,7 +51,46 @@
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-        
+
+        .day-mode-toggle {
+            display: flex;
+            background: #f0f2f5;
+            border-radius: 12px;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .day-mode-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: #666;
+        }
+
+        .day-mode-btn.active-weekday {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .day-mode-btn.active-weekend {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .day-mode-indicator {
+            text-align: center;
+            font-size: 13px;
+            color: #999;
+            margin-top: 4px;
+        }
+
         .header-stats {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -57,7 +98,7 @@
             width: 100%;
             margin-top: 20px;
         }
-        
+
         .stat-box {
             background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
             padding: 20px;
@@ -66,12 +107,12 @@
             border: 1px solid rgba(102, 126, 234, 0.2);
             transition: all 0.3s ease;
         }
-        
+
         .stat-box:hover {
             transform: translateY(-4px);
             box-shadow: 0 12px 24px rgba(102, 126, 234, 0.15);
         }
-        
+
         .stat-label {
             font-size: 12px;
             color: #666;
@@ -80,7 +121,7 @@
             margin-bottom: 8px;
             font-weight: 600;
         }
-        
+
         .stat-value {
             font-size: 32px;
             font-weight: 700;
@@ -89,20 +130,139 @@
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-        
+
         .stat-unit {
             font-size: 12px;
             color: #999;
             margin-top: 4px;
         }
-        
+
+        /* Work Schedule */
+        .work-schedule-section {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .work-blocks {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .work-block {
+            padding: 24px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .work-block:hover {
+            transform: translateY(-4px);
+        }
+
+        .work-block-work {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.1) 100%);
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        .work-block-break {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(217, 119, 6, 0.1) 100%);
+            border-color: rgba(245, 158, 11, 0.2);
+        }
+
+        .work-block.completed {
+            opacity: 0.7;
+        }
+
+        .work-block.completed .work-block-check {
+            background: linear-gradient(135deg, #34c759 0%, #30b54a 100%);
+            color: white;
+            border-color: #34c759;
+        }
+
+        .work-block-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .work-block-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #1a1a1a;
+        }
+
+        .work-block-time {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .work-block-duration {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .work-block-check {
+            width: 28px;
+            height: 28px;
+            border: 2.5px solid #d2d2d7;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 12px auto 0;
+            font-weight: bold;
+            font-size: 14px;
+            color: transparent;
+            background: white;
+            transition: all 0.2s ease;
+        }
+
+        /* Free Day */
+        .free-day-section {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border-radius: 20px;
+            padding: 48px 32px;
+            margin-bottom: 30px;
+            text-align: center;
+            border: 2px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 8px 32px rgba(16, 185, 129, 0.1);
+        }
+
+        .free-day-section h2 {
+            font-size: 28px;
+            color: #065f46;
+            margin-bottom: 12px;
+        }
+
+        .free-day-section p {
+            font-size: 16px;
+            color: #047857;
+        }
+
+        .weekday-only, .weekend-only {
+            transition: all 0.3s ease;
+        }
+
+        .hidden-mode {
+            display: none !important;
+        }
+
         .main-grid {
             display: grid;
             grid-template-columns: 2fr 1fr;
             gap: 30px;
             margin-bottom: 30px;
         }
-        
+
         .section {
             background: white;
             border-radius: 20px;
@@ -110,7 +270,7 @@
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.8);
         }
-        
+
         .section-title {
             font-size: 24px;
             font-weight: 700;
@@ -120,7 +280,7 @@
             align-items: center;
             gap: 12px;
         }
-        
+
         .meal-card {
             background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
             border: 2px solid #e8ecf8;
@@ -131,13 +291,13 @@
             position: relative;
             overflow: hidden;
         }
-        
+
         .meal-card:hover {
             border-color: #667eea;
             box-shadow: 0 12px 24px rgba(102, 126, 234, 0.15);
             transform: translateY(-4px);
         }
-        
+
         .meal-card::before {
             content: '';
             position: absolute;
@@ -147,14 +307,18 @@
             height: 4px;
             background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
         }
-        
+
+        .meal-card.siesta-type::before {
+            background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
+        }
+
         .meal-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             margin-bottom: 16px;
         }
-        
+
         .meal-time {
             font-size: 14px;
             font-weight: 600;
@@ -166,14 +330,19 @@
             border-radius: 8px;
             display: inline-block;
         }
-        
+
+        .meal-time-siesta {
+            color: #d97706;
+            background: rgba(245, 158, 11, 0.15);
+        }
+
         .meal-title {
             font-size: 18px;
             font-weight: 700;
             color: #1a1a1a;
             margin-top: 8px;
         }
-        
+
         .meal-checkbox {
             width: 28px;
             height: 28px;
@@ -187,31 +356,32 @@
             background: white;
             font-weight: bold;
             color: transparent;
+            flex-shrink: 0;
         }
-        
+
         .meal-checkbox:hover {
             border-color: #667eea;
             background: rgba(102, 126, 234, 0.05);
         }
-        
+
         .meal-checkbox.checked {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             border-color: #667eea;
             color: white;
         }
-        
+
         .meal-section {
             margin-top: 16px;
             padding-top: 16px;
             border-top: 1px solid rgba(102, 126, 234, 0.1);
         }
-        
+
         .meal-section:first-of-type {
             margin-top: 0;
             padding-top: 0;
             border-top: none;
         }
-        
+
         .meal-section-title {
             font-size: 12px;
             text-transform: uppercase;
@@ -220,7 +390,7 @@
             letter-spacing: 0.5px;
             margin-bottom: 12px;
         }
-        
+
         .meal-item {
             font-size: 14px;
             color: #555;
@@ -229,9 +399,9 @@
             padding-left: 20px;
             position: relative;
         }
-        
+
         .meal-item:before {
-            content: '•';
+            content: '\2022';
             position: absolute;
             left: 0;
             color: #667eea;
@@ -239,7 +409,7 @@
             font-size: 18px;
             line-height: 1;
         }
-        
+
         .supp-box {
             background: linear-gradient(135deg, #fff5e6 0%, #ffe8cc 100%);
             border-left: 4px solid #ff9500;
@@ -250,30 +420,96 @@
             color: #555;
             line-height: 1.6;
         }
-        
+
         .supp-box strong {
             color: #ff7500;
             display: block;
             margin-bottom: 6px;
         }
-        
+
         .supp-none {
             background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
             border-left: 4px solid #4caf50;
             color: #2e7d32;
             font-style: italic;
         }
-        
+
         .supp-none strong {
             color: #2e7d32;
         }
-        
+
+        /* Siesta Card extras */
+        .siesta-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .siesta-controls label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .siesta-controls input {
+            width: 70px;
+            padding: 8px 12px;
+            border: 2px solid #e8ecf8;
+            border-radius: 10px;
+            font-size: 14px;
+            text-align: center;
+            background: #fafbff;
+        }
+
+        .siesta-controls input:focus {
+            outline: none;
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+        }
+
+        .siesta-controls span {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .siesta-log-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+        }
+
+        .siesta-log-item:last-child {
+            border-bottom: none;
+        }
+
+        .siesta-log-date {
+            color: #999;
+            font-weight: 600;
+        }
+
+        .siesta-log-status {
+            font-weight: 600;
+        }
+
+        .siesta-log-status.done {
+            color: #34c759;
+        }
+
+        .siesta-log-status.missed {
+            color: #999;
+        }
+
         .sidebar {
             display: flex;
             flex-direction: column;
             gap: 30px;
         }
-        
+
         .progress-card {
             background: white;
             border-radius: 20px;
@@ -281,7 +517,7 @@
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.8);
         }
-        
+
         .progress-metric {
             text-align: center;
             padding: 20px;
@@ -289,11 +525,11 @@
             border-radius: 12px;
             margin-bottom: 16px;
         }
-        
+
         .progress-metric:last-child {
             margin-bottom: 0;
         }
-        
+
         .metric-label {
             font-size: 11px;
             text-transform: uppercase;
@@ -302,7 +538,7 @@
             margin-bottom: 8px;
             font-weight: 600;
         }
-        
+
         .metric-value {
             font-size: 42px;
             font-weight: 800;
@@ -311,13 +547,13 @@
             -webkit-text-fill-color: transparent;
             background-clip: text;
         }
-        
+
         .metric-unit {
             font-size: 11px;
             color: #999;
             margin-top: 4px;
         }
-        
+
         .chart-container {
             background: white;
             border-radius: 20px;
@@ -326,19 +562,19 @@
             border: 1px solid rgba(255, 255, 255, 0.8);
             margin-bottom: 30px;
         }
-        
+
         .chart-title {
             font-size: 18px;
             font-weight: 700;
             margin-bottom: 24px;
             color: #1a1a1a;
         }
-        
+
         .chart-wrapper {
             position: relative;
             height: 280px;
         }
-        
+
         .weight-input-section {
             background: white;
             border-radius: 20px;
@@ -346,13 +582,13 @@
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.8);
         }
-        
+
         .input-group {
             display: flex;
             gap: 12px;
             margin-bottom: 20px;
         }
-        
+
         input[type="date"],
         input[type="number"] {
             flex: 1;
@@ -363,7 +599,7 @@
             transition: all 0.3s ease;
             background: #fafbff;
         }
-        
+
         input[type="date"]:focus,
         input[type="number"]:focus {
             outline: none;
@@ -371,7 +607,7 @@
             background: white;
             box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
-        
+
         .btn-primary {
             padding: 14px 28px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -386,16 +622,16 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
-        
+
         .btn-primary:hover {
             transform: translateY(-2px);
             box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
         }
-        
+
         .btn-primary:active {
             transform: translateY(0);
         }
-        
+
         .history-list {
             margin-top: 16px;
             max-height: 250px;
@@ -403,7 +639,7 @@
             border-top: 1px solid #f0f0f0;
             padding-top: 12px;
         }
-        
+
         .history-item {
             display: flex;
             justify-content: space-between;
@@ -412,83 +648,653 @@
             border-bottom: 1px solid #f0f0f0;
             font-size: 13px;
         }
-        
+
         .history-item:last-child {
             border-bottom: none;
         }
-        
+
         .history-date {
             color: #999;
             font-weight: 600;
         }
-        
+
         .history-weight {
             font-weight: 700;
             color: #667eea;
             min-width: 60px;
             text-align: right;
         }
-        
+
         .history-change {
             font-size: 12px;
             margin-left: 12px;
             min-width: 50px;
             text-align: right;
         }
-        
+
         .change-positive {
             color: #34c759;
             font-weight: 600;
         }
-        
+
         .change-negative {
             color: #ff3b30;
             font-weight: 600;
         }
-        
+
         .meal-card.completed {
             background: linear-gradient(135deg, #f0f9ff 0%, #e8f5ff 100%);
             border-color: #34c759;
         }
-        
+
         .meal-card.completed .meal-title {
             color: #34c759;
         }
-        
+
+        /* Bottom Grid: Growth + Pending */
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Growth Section */
+        .growth-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .growth-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.06) 0%, rgba(5, 150, 105, 0.06) 100%);
+            border: 2px solid rgba(16, 185, 129, 0.15);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .growth-card:hover {
+            border-color: #10b981;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.12);
+        }
+
+        .growth-card.completed {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(5, 150, 105, 0.12) 100%);
+            border-color: #34c759;
+        }
+
+        .growth-card.completed .growth-name {
+            color: #059669;
+        }
+
+        .growth-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .growth-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+            flex: 1;
+        }
+
+        .growth-check {
+            width: 24px;
+            height: 24px;
+            border: 2.5px solid #d2d2d7;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+            color: transparent;
+            background: white;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .growth-card.completed .growth-check {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-color: #10b981;
+            color: white;
+        }
+
+        .growth-add-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .growth-add-form input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e8ecf8;
+            border-radius: 12px;
+            font-size: 14px;
+            background: #fafbff;
+        }
+
+        .growth-add-form input:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .btn-growth {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-growth:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .growth-weekly-log {
+            max-height: 200px;
+            overflow-y: auto;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 12px;
+        }
+
+        .growth-log-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+        }
+
+        .growth-log-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Pending Section */
+        .pending-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .pending-form input[type="text"] {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px 16px;
+            border: 2px solid #e8ecf8;
+            border-radius: 12px;
+            font-size: 14px;
+            background: #fafbff;
+        }
+
+        .pending-form input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .pending-form select {
+            padding: 12px 16px;
+            border: 2px solid #e8ecf8;
+            border-radius: 12px;
+            font-size: 14px;
+            background: #fafbff;
+            cursor: pointer;
+        }
+
+        .pending-form select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-pending {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-pending:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .pending-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .pending-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 20px;
+            border-radius: 14px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .pending-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .pending-item.priority-urgente {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(220, 38, 38, 0.08) 100%);
+            border-color: rgba(239, 68, 68, 0.2);
+        }
+
+        .pending-item.priority-importante {
+            background: linear-gradient(135deg, rgba(234, 179, 8, 0.08) 0%, rgba(202, 138, 4, 0.08) 100%);
+            border-color: rgba(234, 179, 8, 0.2);
+        }
+
+        .pending-item.priority-normal {
+            background: linear-gradient(135deg, rgba(107, 114, 128, 0.06) 0%, rgba(75, 85, 99, 0.06) 100%);
+            border-color: rgba(107, 114, 128, 0.15);
+        }
+
+        .pending-item.done {
+            opacity: 0.5;
+        }
+
+        .pending-item.done .pending-title {
+            text-decoration: line-through;
+        }
+
+        .pending-priority-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .pending-priority-dot.urgente { background: #ef4444; }
+        .pending-priority-dot.importante { background: #eab308; }
+        .pending-priority-dot.normal { background: #6b7280; }
+
+        .pending-check {
+            width: 24px;
+            height: 24px;
+            border: 2.5px solid #d2d2d7;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+            color: transparent;
+            background: white;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .pending-check:hover {
+            border-color: #667eea;
+        }
+
+        .pending-item.done .pending-check {
+            background: linear-gradient(135deg, #34c759 0%, #30b54a 100%);
+            border-color: #34c759;
+            color: white;
+        }
+
+        .pending-title {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .pending-date {
+            font-size: 11px;
+            color: #999;
+            white-space: nowrap;
+        }
+
+        .pending-delete {
+            width: 28px;
+            height: 28px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .pending-delete:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        /* Shopping List */
+        .shopping-section {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .shopping-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .shopping-header .section-title {
+            margin-bottom: 0;
+        }
+
+        .shopping-status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .shopping-progress-bar {
+            width: 160px;
+            height: 10px;
+            background: #e8ecf8;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .shopping-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #34c759 100%);
+            border-radius: 5px;
+            transition: width 0.4s ease;
+        }
+
+        .shopping-progress-text {
+            font-size: 13px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .btn-reset-shopping {
+            padding: 8px 16px;
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 2px solid rgba(239, 68, 68, 0.2);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-reset-shopping:hover {
+            background: #ef4444;
+            color: white;
+            border-color: #ef4444;
+        }
+
+        .shopping-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .shopping-category {
+            border: 2px solid #e8ecf8;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .shopping-category-header {
+            padding: 16px 20px;
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .shopping-category-header:hover {
+            filter: brightness(0.97);
+        }
+
+        .cat-proteinas .shopping-category-header {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(220, 38, 38, 0.08) 100%);
+            color: #dc2626;
+        }
+
+        .cat-carbohidratos .shopping-category-header {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(217, 119, 6, 0.08) 100%);
+            color: #d97706;
+        }
+
+        .cat-frutas .shopping-category-header {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(5, 150, 105, 0.08) 100%);
+            color: #059669;
+        }
+
+        .cat-despensa .shopping-category-header {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+            color: #667eea;
+        }
+
+        .cat-suplementos .shopping-category-header {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, rgba(124, 58, 237, 0.08) 100%);
+            color: #7c3aed;
+        }
+
+        .shopping-category-count {
+            margin-left: auto;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: rgba(0,0,0,0.06);
+            color: inherit;
+        }
+
+        .shopping-items {
+            padding: 8px 12px;
+        }
+
+        .shopping-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 8px;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            border-radius: 8px;
+        }
+
+        .shopping-item:last-child {
+            border-bottom: none;
+        }
+
+        .shopping-item:hover {
+            background: rgba(102, 126, 234, 0.04);
+        }
+
+        .shopping-item.bought .shopping-item-name {
+            text-decoration: line-through;
+            color: #bbb;
+        }
+
+        .shopping-item.bought .shopping-item-qty {
+            color: #ccc;
+        }
+
+        .shop-check {
+            width: 22px;
+            height: 22px;
+            border: 2.5px solid #d2d2d7;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+            color: transparent;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+            background: white;
+        }
+
+        .shopping-item.bought .shop-check {
+            background: linear-gradient(135deg, #34c759 0%, #30b54a 100%);
+            border-color: #34c759;
+            color: white;
+        }
+
+        .shopping-item-name {
+            flex: 1;
+            font-size: 14px;
+            color: #374151;
+        }
+
+        .shopping-item-qty {
+            font-size: 12px;
+            color: #999;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .shopping-week-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .shopping-week-badge.complete {
+            background: rgba(52, 199, 89, 0.12);
+            color: #34c759;
+        }
+
+        .shopping-week-badge.pending {
+            background: rgba(245, 158, 11, 0.12);
+            color: #d97706;
+        }
+
         @media (max-width: 1024px) {
             .main-grid {
                 grid-template-columns: 1fr;
             }
+
+            .bottom-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .work-blocks {
+                grid-template-columns: 1fr;
+            }
+
+            .shopping-categories {
+                grid-template-columns: 1fr;
+            }
         }
-        
+
         @media (max-width: 768px) {
             header {
                 padding: 24px;
             }
-            
+
+            .header-top {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .logo {
+                text-align: center;
+            }
+
+            .day-mode-toggle {
+                justify-content: center;
+            }
+
             .section {
                 padding: 24px;
             }
-            
+
             .progress-card {
                 padding: 24px;
             }
-            
+
             .header-stats {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 12px;
             }
-            
+
             .stat-value {
                 font-size: 24px;
             }
-            
+
             .metric-value {
                 font-size: 32px;
             }
-            
+
             .meal-card {
                 padding: 16px;
+            }
+
+            .growth-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pending-form {
+                flex-direction: column;
+            }
+
+            .pending-form input[type="text"],
+            .pending-form select {
+                min-width: unset;
+            }
+
+            .free-day-section h2 {
+                font-size: 22px;
+            }
+
+            .growth-add-form {
+                flex-direction: column;
             }
         }
     </style>
@@ -498,8 +1304,15 @@
         <header>
             <div class="header-top">
                 <div class="logo">💪 Mi Transformación</div>
+                <div>
+                    <div class="day-mode-toggle">
+                        <button class="day-mode-btn" id="btnWeekday" onclick="setDayMode('weekday')">💼 L-V</button>
+                        <button class="day-mode-btn" id="btnWeekend" onclick="setDayMode('weekend')">🌴 S-D</button>
+                    </div>
+                    <div class="day-mode-indicator" id="dayModeIndicator"></div>
+                </div>
             </div>
-            
+
             <div class="header-stats">
                 <div class="stat-box">
                     <div class="stat-label">Peso Actual</div>
@@ -508,7 +1321,7 @@
                 </div>
                 <div class="stat-box">
                     <div class="stat-label">Meta</div>
-                    <div class="stat-value" style="color: #34c759;">95</div>
+                    <div class="stat-value" style="color: #34c759; -webkit-text-fill-color: #34c759;">95</div>
                     <div class="stat-unit">kg</div>
                 </div>
                 <div class="stat-box">
@@ -523,27 +1336,86 @@
                 </div>
             </div>
         </header>
-        
+
+        <!-- WORK SCHEDULE (Weekday Only) -->
+        <section class="work-schedule-section weekday-only" id="workScheduleSection">
+            <h2 class="section-title">💼 Horario de Trabajo</h2>
+            <div class="work-blocks">
+                <div class="work-block work-block-work" id="workBlock1" onclick="toggleWorkBlock('jornada1')">
+                    <div class="work-block-icon">💻</div>
+                    <div class="work-block-title">Jornada 1</div>
+                    <div class="work-block-time">08:30 - 13:30</div>
+                    <div class="work-block-duration">5 horas</div>
+                    <div class="work-block-check">&#10003;</div>
+                </div>
+                <div class="work-block work-block-break" id="workBlockBreak" onclick="toggleWorkBlock('descanso')">
+                    <div class="work-block-icon">😴</div>
+                    <div class="work-block-title">Descanso / Siesta</div>
+                    <div class="work-block-time">13:30 - 14:30</div>
+                    <div class="work-block-duration">1 hora</div>
+                    <div class="work-block-check">&#10003;</div>
+                </div>
+                <div class="work-block work-block-work" id="workBlock2" onclick="toggleWorkBlock('jornada2')">
+                    <div class="work-block-icon">💼</div>
+                    <div class="work-block-title">Jornada 2</div>
+                    <div class="work-block-time">14:30 - 18:00</div>
+                    <div class="work-block-duration">3.5 horas</div>
+                    <div class="work-block-check">&#10003;</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FREE DAY (Weekend Only) -->
+        <div class="free-day-section weekend-only" id="freeDaySection">
+            <h2>&#10024; Tu dia es completamente tuyo - &#161;Disfrútalo! &#10024;</h2>
+            <p>Sin horarios, sin estrés. Enfócate en ti, tu familia y lo que te hace feliz.</p>
+        </div>
+
         <div class="main-grid">
             <section class="section">
-                <h2 class="section-title">📋 Tu Plan de Hoy</h2>
-                
+                <h2 class="section-title">🍽️ Tu Plan de Hoy</h2>
+
+                <!-- Café/Té - 08:00 AM (NEW) -->
+                <div class="meal-card" data-meal="coffee">
+                    <div class="meal-header">
+                        <div>
+                            <div class="meal-time meal-time-display" data-weekday-time="08:00 AM" data-weekend-time="Flexible">08:00 AM</div>
+                            <div class="meal-title">&#9749; Café / Té</div>
+                        </div>
+                        <div class="meal-checkbox" onclick="toggleMeal(this)">&#10003;</div>
+                    </div>
+
+                    <div class="meal-section">
+                        <div class="meal-section-title">🍽️ Dieta</div>
+                        <div class="meal-item">Café negro (sin azúcar) o Té verde</div>
+                        <div class="meal-item">Opcional: 1 vaso de agua con limón</div>
+                    </div>
+
+                    <div class="meal-section">
+                        <div class="meal-section-title">💊 Suplementación</div>
+                        <div class="supp-box supp-none">
+                            <strong>Ninguna</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desayuno - 11:00 AM -->
                 <div class="meal-card" data-meal="breakfast">
                     <div class="meal-header">
                         <div>
-                            <div class="meal-time">07:30 AM</div>
+                            <div class="meal-time meal-time-display" data-weekday-time="11:00 AM" data-weekend-time="Flexible">11:00 AM</div>
                             <div class="meal-title">Desayuno</div>
                         </div>
-                        <div class="meal-checkbox" onclick="toggleMeal(this)">✓</div>
+                        <div class="meal-checkbox" onclick="toggleMeal(this)">&#10003;</div>
                     </div>
-                    
+
                     <div class="meal-section">
                         <div class="meal-section-title">🍽️ Dieta</div>
                         <div class="meal-item">3 huevos enteros + 3 claras de huevo (revueltos con espinacas u hongos)</div>
                         <div class="meal-item">2 rebanadas de pan tostado integral</div>
                         <div style="font-size: 12px; color: #999; margin-top: 8px; margin-left: 20px;">Alternativa: 1 taza de avena en hojuelas con canela</div>
                     </div>
-                    
+
                     <div class="meal-section">
                         <div class="meal-section-title">💊 Suplementación</div>
                         <div class="supp-box">
@@ -556,40 +1428,17 @@
                         </div>
                     </div>
                 </div>
-                
-                <div class="meal-card" data-meal="snack1">
-                    <div class="meal-header">
-                        <div>
-                            <div class="meal-time">11:30 AM</div>
-                            <div class="meal-title">Snack de Media Mañana</div>
-                        </div>
-                        <div class="meal-checkbox" onclick="toggleMeal(this)">✓</div>
-                    </div>
-                    
-                    <div class="meal-section">
-                        <div class="meal-section-title">🍽️ Dieta</div>
-                        <div class="meal-item">1 lata de atún en agua o 60g de pechuga de pavo</div>
-                        <div class="meal-item">1 manzana grande</div>
-                        <div class="meal-item">20g de almendras o cacahuates naturales (un puño)</div>
-                    </div>
-                    
-                    <div class="meal-section">
-                        <div class="meal-section-title">💊 Suplementación</div>
-                        <div class="supp-box supp-none">
-                            <strong>Ninguna</strong>
-                        </div>
-                    </div>
-                </div>
-                
+
+                <!-- Almuerzo - 01:00 PM (was Comida Principal) -->
                 <div class="meal-card" data-meal="lunch">
                     <div class="meal-header">
                         <div>
-                            <div class="meal-time">03:30 PM</div>
+                            <div class="meal-time meal-time-display" data-weekday-time="01:00 PM" data-weekend-time="Flexible">01:00 PM</div>
                             <div class="meal-title">Comida Principal</div>
                         </div>
-                        <div class="meal-checkbox" onclick="toggleMeal(this)">✓</div>
+                        <div class="meal-checkbox" onclick="toggleMeal(this)">&#10003;</div>
                     </div>
-                    
+
                     <div class="meal-section">
                         <div class="meal-section-title">🍽️ Dieta</div>
                         <div class="meal-item">220g de pechuga de pollo, res magra o filete de pescado</div>
@@ -597,7 +1446,7 @@
                         <div class="meal-item">1/2 aguacate mediano</div>
                         <div class="meal-item">Plato generoso de brócoli o calabacitas al vapor</div>
                     </div>
-                    
+
                     <div class="meal-section">
                         <div class="meal-section-title">💊 Suplementación</div>
                         <div class="supp-box">
@@ -606,22 +1455,72 @@
                         </div>
                     </div>
                 </div>
-                
+
+                <!-- Siesta Tracking Card -->
+                <div class="meal-card siesta-type" data-meal="siesta" id="siestaCard">
+                    <div class="meal-header">
+                        <div>
+                            <div class="meal-time meal-time-siesta meal-time-display" data-weekday-time="01:30 - 02:30 PM" data-weekend-time="Flexible">01:30 - 02:30 PM</div>
+                            <div class="meal-title">😴 Siesta</div>
+                        </div>
+                        <div class="meal-checkbox" onclick="toggleSiesta(this)">&#10003;</div>
+                    </div>
+
+                    <div class="meal-section">
+                        <div class="siesta-controls">
+                            <label>Duración:</label>
+                            <input type="number" id="siestaDuration" value="30" min="10" max="90" onchange="saveSiestaSettings()">
+                            <span>minutos</span>
+                        </div>
+                    </div>
+
+                    <div class="meal-section">
+                        <div class="meal-section-title">📋 Últimos 7 días</div>
+                        <div id="siestaHistory"></div>
+                    </div>
+                </div>
+
+                <!-- Merienda - 04:00 PM (was Snack) -->
+                <div class="meal-card" data-meal="snack1">
+                    <div class="meal-header">
+                        <div>
+                            <div class="meal-time meal-time-display" data-weekday-time="04:00 PM" data-weekend-time="Flexible">04:00 PM</div>
+                            <div class="meal-title">Merienda</div>
+                        </div>
+                        <div class="meal-checkbox" onclick="toggleMeal(this)">&#10003;</div>
+                    </div>
+
+                    <div class="meal-section">
+                        <div class="meal-section-title">🍽️ Dieta</div>
+                        <div class="meal-item">1 lata de atún en agua o 60g de pechuga de pavo</div>
+                        <div class="meal-item">1 manzana grande</div>
+                        <div class="meal-item">20g de almendras o cacahuates naturales (un puño)</div>
+                    </div>
+
+                    <div class="meal-section">
+                        <div class="meal-section-title">💊 Suplementación</div>
+                        <div class="supp-box supp-none">
+                            <strong>Ninguna</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pre-Entrenamiento - 06:00 PM -->
                 <div class="meal-card" data-meal="prewo">
                     <div class="meal-header">
                         <div>
-                            <div class="meal-time">06:00 PM</div>
+                            <div class="meal-time meal-time-display" data-weekday-time="06:00 PM" data-weekend-time="Flexible">06:00 PM</div>
                             <div class="meal-title">Pre-Entrenamiento</div>
                         </div>
-                        <div class="meal-checkbox" onclick="toggleMeal(this)">✓</div>
+                        <div class="meal-checkbox" onclick="toggleMeal(this)">&#10003;</div>
                     </div>
-                    
+
                     <div class="meal-section">
                         <div class="meal-section-title">🍽️ Dieta</div>
                         <div class="meal-item">1 plátano grande</div>
                         <div class="meal-item">1 taza de café negro cargado (sin azúcar ni lácteos)</div>
                     </div>
-                    
+
                     <div class="meal-section">
                         <div class="meal-section-title">💊 Suplementación</div>
                         <div class="supp-box">
@@ -633,23 +1532,24 @@
                         </div>
                     </div>
                 </div>
-                
+
+                <!-- Cena - 07:30 PM -->
                 <div class="meal-card" data-meal="dinner">
                     <div class="meal-header">
                         <div>
-                            <div class="meal-time">09:00 PM</div>
+                            <div class="meal-time meal-time-display" data-weekday-time="07:30 PM" data-weekend-time="Flexible">07:30 PM</div>
                             <div class="meal-title">Cena</div>
                         </div>
-                        <div class="meal-checkbox" onclick="toggleMeal(this)">✓</div>
+                        <div class="meal-checkbox" onclick="toggleMeal(this)">&#10003;</div>
                     </div>
-                    
+
                     <div class="meal-section">
                         <div class="meal-section-title">🍽️ Dieta</div>
                         <div class="meal-item">200g de pechuga de pollo o filete de pescado a la plancha</div>
                         <div class="meal-item">Ensalada grande (lechuga, pepino, jitomate)</div>
                         <div class="meal-item">1 cucharada de aceite de oliva + limón</div>
                     </div>
-                    
+
                     <div class="meal-section">
                         <div class="meal-section-title">💊 Suplementación</div>
                         <div class="supp-box supp-none">
@@ -657,16 +1557,17 @@
                         </div>
                     </div>
                 </div>
-                
+
+                <!-- Antes de Dormir - 10:30 PM -->
                 <div class="meal-card" data-meal="sleep">
                     <div class="meal-header">
                         <div>
-                            <div class="meal-time">10:30 PM</div>
+                            <div class="meal-time meal-time-display" data-weekday-time="10:30 PM" data-weekend-time="Flexible">10:30 PM</div>
                             <div class="meal-title">Antes de Dormir</div>
                         </div>
-                        <div class="meal-checkbox" onclick="toggleMeal(this)">✓</div>
+                        <div class="meal-checkbox" onclick="toggleMeal(this)">&#10003;</div>
                     </div>
-                    
+
                     <div class="meal-section">
                         <div class="meal-section-title">💊 Suplementación</div>
                         <div class="supp-box">
@@ -676,43 +1577,43 @@
                     </div>
                 </div>
             </section>
-            
+
             <div class="sidebar">
                 <div class="progress-card">
                     <h3 class="section-title" style="margin-bottom: 20px;">📊 Tu Progreso</h3>
-                    
+
                     <div class="progress-metric">
                         <div class="metric-label">Peso Actual</div>
                         <div class="metric-value" id="currentWeight">108</div>
                         <div class="metric-unit">kg</div>
                     </div>
-                    
+
                     <div class="progress-metric">
                         <div class="metric-label">Meta</div>
                         <div class="metric-value" style="background: linear-gradient(135deg, #34c759 0%, #30b54a 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">95</div>
                         <div class="metric-unit">kg</div>
                     </div>
-                    
+
                     <div class="progress-metric">
                         <div class="metric-label">Por Perder</div>
                         <div class="metric-value" id="remaining">13</div>
                         <div class="metric-unit">kg</div>
                     </div>
-                    
+
                     <div class="progress-metric">
                         <div class="metric-label">Perdidos</div>
                         <div class="metric-value" id="progress">0</div>
                         <div class="metric-unit">kg</div>
                     </div>
                 </div>
-                
+
                 <div class="chart-container">
                     <h3 class="chart-title">Tu Transformación</h3>
                     <div class="chart-wrapper">
                         <canvas id="progressChart" role="img" aria-label="Gráfico de progreso de peso"></canvas>
                     </div>
                 </div>
-                
+
                 <div class="weight-input-section">
                     <h3 class="chart-title">Registrar Peso</h3>
                     <div class="input-group">
@@ -720,88 +1621,129 @@
                         <input type="number" id="weightValue" placeholder="Peso (kg)" step="0.1" min="80" max="120">
                     </div>
                     <button class="btn-primary" onclick="addWeight()" style="width: 100%;">Guardar Peso</button>
-                    
+
                     <div class="history-list">
                         <div id="weightHistory"></div>
                     </div>
                 </div>
             </div>
         </div>
+
+        <!-- Bottom Grid: Crecimiento Personal + Pendientes -->
+        <div class="bottom-grid">
+            <!-- Crecimiento Personal -->
+            <section class="section" id="growthSection">
+                <h2 class="section-title">🌱 Crecimiento Personal</h2>
+
+                <div class="growth-grid" id="growthGrid"></div>
+
+                <div class="growth-add-form">
+                    <input type="text" id="newActivityName" placeholder="Nueva actividad...">
+                    <button class="btn-growth" onclick="addCustomActivity()">+ Agregar</button>
+                </div>
+
+                <h4 style="font-size: 14px; color: #666; margin-bottom: 12px; font-weight: 700;">📋 Completadas esta semana</h4>
+                <div class="growth-weekly-log" id="growthWeeklyLog"></div>
+            </section>
+
+            <!-- Pendientes -->
+            <section class="section" id="pendingSection">
+                <h2 class="section-title">✅ Pendientes Importantes</h2>
+
+                <div class="pending-form">
+                    <input type="text" id="newPendienteTitle" placeholder="Nuevo pendiente...">
+                    <select id="newPendientePriority">
+                        <option value="urgente">🔴 Urgente</option>
+                        <option value="importante">🟡 Importante</option>
+                        <option value="normal">⚪ Normal</option>
+                    </select>
+                    <button class="btn-pending" onclick="addPendiente()">+ Agregar</button>
+                </div>
+
+                <div class="pending-list" id="pendientesList"></div>
+            </section>
+        </div>
+
+        <!-- Lista de Compras Semanal -->
+        <section class="shopping-section" id="shoppingSection">
+            <div class="shopping-header">
+                <h2 class="section-title">🛒 Lista de Compras Semanal</h2>
+                <div class="shopping-status">
+                    <div id="shoppingWeekBadge" class="shopping-week-badge pending"></div>
+                    <div class="shopping-progress-bar">
+                        <div class="shopping-progress-fill" id="shoppingProgressFill" style="width:0%"></div>
+                    </div>
+                    <span class="shopping-progress-text" id="shoppingProgressText">0%</span>
+                    <button class="btn-reset-shopping" onclick="resetShopping()">Nueva semana</button>
+                </div>
+            </div>
+            <div class="shopping-categories" id="shoppingCategories"></div>
+        </section>
     </div>
-    
+
     <script>
+        // =============================================
+        // WEIGHT TRACKING (existing - unchanged)
+        // =============================================
         let weightLogs = JSON.parse(localStorage.getItem('weightLogs')) || [
             { date: formatDate(new Date()), weight: 108 }
         ];
-        
+
         function formatDate(date) {
             const year = date.getFullYear();
             const month = String(date.getMonth() + 1).padStart(2, '0');
             const day = String(date.getDate()).padStart(2, '0');
             return `${year}-${month}-${day}`;
         }
-        
-        function toggleMeal(checkbox) {
-            const mealCard = checkbox.closest('.meal-card');
-            const isChecked = mealCard.classList.contains('completed');
-            
-            if (isChecked) {
-                mealCard.classList.remove('completed');
-                checkbox.textContent = '✓';
-            } else {
-                mealCard.classList.add('completed');
-                checkbox.textContent = '✓';
-            }
-        }
-        
+
         function addWeight() {
             const date = document.getElementById('weightDate').value;
             const weight = parseFloat(document.getElementById('weightValue').value);
-            
+
             if (!date || !weight) {
                 alert('Por favor completa todos los campos');
                 return;
             }
-            
+
             const existing = weightLogs.findIndex(log => log.date === date);
             if (existing !== -1) {
                 weightLogs[existing].weight = weight;
             } else {
                 weightLogs.push({ date, weight });
             }
-            
+
             weightLogs.sort((a, b) => new Date(a.date) - new Date(b.date));
             localStorage.setItem('weightLogs', JSON.stringify(weightLogs));
-            
+
             document.getElementById('weightValue').value = '';
             updateDisplay();
         }
-        
+
         function updateDisplay() {
             const current = weightLogs[weightLogs.length - 1].weight;
             const lost = Math.max(0, (108 - current).toFixed(1));
             const remaining = Math.max(0, (current - 95).toFixed(1));
-            
+
             document.getElementById('currentWeight').textContent = current.toFixed(1);
             document.getElementById('headerWeight').textContent = current.toFixed(1);
             document.getElementById('progress').textContent = lost;
             document.getElementById('headerProgress').textContent = lost;
             document.getElementById('remaining').textContent = remaining;
             document.getElementById('headerRemaining').textContent = remaining;
-            
+
             updateChart();
             updateHistory();
         }
-        
+
         function updateChart() {
             const ctx = document.getElementById('progressChart');
             if (window.myChart) {
                 window.myChart.destroy();
             }
-            
+
             const labels = weightLogs.map(log => log.date);
             const data = weightLogs.map(log => log.weight);
-            
+
             window.myChart = new Chart(ctx, {
                 type: 'line',
                 data: {
@@ -864,17 +1806,17 @@
                 }
             });
         }
-        
+
         function updateHistory() {
             const container = document.getElementById('weightHistory');
             const sortedLogs = [...weightLogs].reverse();
-            
+
             let html = '';
             for (let i = 0; i < sortedLogs.length; i++) {
                 const log = sortedLogs[i];
                 const prev = i > 0 ? sortedLogs[i + 1].weight : 108;
                 const change = (prev - log.weight).toFixed(1);
-                
+
                 let changeClass = '';
                 let changeText = '';
                 if (change > 0) {
@@ -887,7 +1829,7 @@
                     changeClass = 'change-positive';
                     changeText = '—';
                 }
-                
+
                 html += `
                     <div class="history-item">
                         <span class="history-date">${log.date}</span>
@@ -896,11 +1838,536 @@
                     </div>
                 `;
             }
-            
+
             container.innerHTML = html || '<div style="text-align: center; color: #999; padding: 16px; font-size: 12px;">Sin registros aún</div>';
         }
-        
+
+        // =============================================
+        // DAY MODE (Weekday / Weekend)
+        // =============================================
+        let currentDayMode = 'weekday';
+
+        function detectDayMode() {
+            const day = new Date().getDay();
+            return (day >= 1 && day <= 5) ? 'weekday' : 'weekend';
+        }
+
+        function setDayMode(mode) {
+            currentDayMode = mode;
+            applyDayMode();
+        }
+
+        function applyDayMode() {
+            const btnW = document.getElementById('btnWeekday');
+            const btnE = document.getElementById('btnWeekend');
+            const indicator = document.getElementById('dayModeIndicator');
+
+            btnW.className = 'day-mode-btn' + (currentDayMode === 'weekday' ? ' active-weekday' : '');
+            btnE.className = 'day-mode-btn' + (currentDayMode === 'weekend' ? ' active-weekend' : '');
+
+            const days = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+            const today = new Date();
+            indicator.textContent = days[today.getDay()] + ' ' + today.getDate() + '/' + (today.getMonth()+1) + '/' + today.getFullYear();
+
+            document.querySelectorAll('.weekday-only').forEach(el => {
+                el.classList.toggle('hidden-mode', currentDayMode !== 'weekday');
+            });
+            document.querySelectorAll('.weekend-only').forEach(el => {
+                el.classList.toggle('hidden-mode', currentDayMode !== 'weekend');
+            });
+
+            document.querySelectorAll('.meal-time-display').forEach(el => {
+                el.textContent = currentDayMode === 'weekday' ? el.dataset.weekdayTime : el.dataset.weekendTime;
+            });
+        }
+
+        // =============================================
+        // MEAL CHECKBOXES (with localStorage)
+        // =============================================
+        function toggleMeal(checkbox) {
+            const mealCard = checkbox.closest('.meal-card');
+            const mealId = mealCard.dataset.meal;
+            const isChecked = mealCard.classList.contains('completed');
+
+            if (isChecked) {
+                mealCard.classList.remove('completed');
+                checkbox.classList.remove('checked');
+            } else {
+                mealCard.classList.add('completed');
+                checkbox.classList.add('checked');
+            }
+
+            saveMealState(mealId, !isChecked);
+        }
+
+        function saveMealState(mealId, checked) {
+            const today = formatDate(new Date());
+            let states = JSON.parse(localStorage.getItem('mealStates')) || {};
+            if (!states[today]) states[today] = {};
+            states[today][mealId] = checked;
+            localStorage.setItem('mealStates', JSON.stringify(states));
+        }
+
+        function loadMealStates() {
+            const today = formatDate(new Date());
+            const states = JSON.parse(localStorage.getItem('mealStates')) || {};
+            const todayStates = states[today] || {};
+
+            document.querySelectorAll('.meal-card[data-meal]').forEach(card => {
+                const mealId = card.dataset.meal;
+                if (mealId === 'siesta') return;
+                if (todayStates[mealId]) {
+                    card.classList.add('completed');
+                    const cb = card.querySelector('.meal-checkbox');
+                    if (cb) cb.classList.add('checked');
+                }
+            });
+        }
+
+        // =============================================
+        // WORK SCHEDULE
+        // =============================================
+        function toggleWorkBlock(blockId) {
+            const today = formatDate(new Date());
+            let schedule = JSON.parse(localStorage.getItem('horariosCompletados')) || {};
+            if (!schedule[today]) schedule[today] = {};
+
+            schedule[today][blockId] = !schedule[today][blockId];
+            localStorage.setItem('horariosCompletados', JSON.stringify(schedule));
+            renderWorkSchedule();
+        }
+
+        function renderWorkSchedule() {
+            const today = formatDate(new Date());
+            const schedule = JSON.parse(localStorage.getItem('horariosCompletados')) || {};
+            const todaySchedule = schedule[today] || {};
+
+            const blocks = { jornada1: 'workBlock1', descanso: 'workBlockBreak', jornada2: 'workBlock2' };
+            Object.entries(blocks).forEach(([key, elId]) => {
+                const el = document.getElementById(elId);
+                if (todaySchedule[key]) {
+                    el.classList.add('completed');
+                } else {
+                    el.classList.remove('completed');
+                }
+            });
+        }
+
+        // =============================================
+        // SIESTA TRACKING
+        // =============================================
+        function toggleSiesta(checkbox) {
+            const card = checkbox.closest('.meal-card');
+            const isChecked = card.classList.contains('completed');
+
+            if (isChecked) {
+                card.classList.remove('completed');
+                checkbox.classList.remove('checked');
+            } else {
+                card.classList.add('completed');
+                checkbox.classList.add('checked');
+            }
+
+            saveSiestaToday(!isChecked);
+            renderSiestaHistory();
+        }
+
+        function saveSiestaToday(completed) {
+            const today = formatDate(new Date());
+            const duration = parseInt(document.getElementById('siestaDuration').value) || 30;
+            let siestas = JSON.parse(localStorage.getItem('siestas')) || [];
+
+            const idx = siestas.findIndex(s => s.date === today);
+            const entry = { date: today, duracion: duration, completada: completed };
+
+            if (idx !== -1) {
+                siestas[idx] = entry;
+            } else {
+                siestas.push(entry);
+            }
+
+            localStorage.setItem('siestas', JSON.stringify(siestas));
+        }
+
+        function saveSiestaSettings() {
+            const today = formatDate(new Date());
+            let siestas = JSON.parse(localStorage.getItem('siestas')) || [];
+            const idx = siestas.findIndex(s => s.date === today);
+            if (idx !== -1) {
+                siestas[idx].duracion = parseInt(document.getElementById('siestaDuration').value) || 30;
+                localStorage.setItem('siestas', JSON.stringify(siestas));
+            }
+        }
+
+        function loadSiestaState() {
+            const today = formatDate(new Date());
+            const siestas = JSON.parse(localStorage.getItem('siestas')) || [];
+            const todaySiesta = siestas.find(s => s.date === today);
+
+            if (todaySiesta) {
+                document.getElementById('siestaDuration').value = todaySiesta.duracion;
+                if (todaySiesta.completada) {
+                    const card = document.getElementById('siestaCard');
+                    card.classList.add('completed');
+                    card.querySelector('.meal-checkbox').classList.add('checked');
+                }
+            }
+        }
+
+        function renderSiestaHistory() {
+            const container = document.getElementById('siestaHistory');
+            const siestas = JSON.parse(localStorage.getItem('siestas')) || [];
+
+            const last7 = siestas
+                .sort((a, b) => b.date.localeCompare(a.date))
+                .slice(0, 7);
+
+            if (last7.length === 0) {
+                container.innerHTML = '<div style="text-align:center;color:#999;font-size:12px;padding:8px;">Sin registros aún</div>';
+                return;
+            }
+
+            container.innerHTML = last7.map(s => `
+                <div class="siesta-log-item">
+                    <span class="siesta-log-date">${s.date}</span>
+                    <span>${s.duracion} min</span>
+                    <span class="siesta-log-status ${s.completada ? 'done' : 'missed'}">${s.completada ? '✅' : '—'}</span>
+                </div>
+            `).join('');
+        }
+
+        // =============================================
+        // PERSONAL GROWTH
+        // =============================================
+        const defaultActivities = [
+            { id: 'relaciones', emoji: '👥', nombre: 'Mantener buenas relaciones' },
+            { id: 'socializar', emoji: '☕', nombre: 'Socializar' },
+            { id: 'peliculas', emoji: '🎬', nombre: 'Películas / Cine' },
+            { id: 'cultura', emoji: '🏛️', nombre: 'Actividades culturales' },
+            { id: 'ejercicio', emoji: '🏃', nombre: 'Ejercicio complementario' },
+            { id: 'contenido', emoji: '👨‍💻', nombre: 'Contenido personal' },
+            { id: 'lectura', emoji: '📚', nombre: 'Lectura' },
+            { id: 'hobbies', emoji: '🎯', nombre: 'Otros hobbies' }
+        ];
+
+        function getCustomActivities() {
+            return JSON.parse(localStorage.getItem('customActivities')) || [];
+        }
+
+        function getAllActivities() {
+            return [...defaultActivities, ...getCustomActivities()];
+        }
+
+        function addCustomActivity() {
+            const input = document.getElementById('newActivityName');
+            const name = input.value.trim();
+            if (!name) return;
+
+            const customs = getCustomActivities();
+            const id = 'custom_' + Date.now();
+            customs.push({ id, emoji: '⭐', nombre: name });
+            localStorage.setItem('customActivities', JSON.stringify(customs));
+
+            input.value = '';
+            renderGrowthGrid();
+        }
+
+        function toggleGrowthActivity(activityId) {
+            const today = formatDate(new Date());
+            let log = JSON.parse(localStorage.getItem('crecimientoActividades')) || [];
+
+            const idx = log.findIndex(e => e.date === today && e.actividad === activityId);
+            if (idx !== -1) {
+                log.splice(idx, 1);
+            } else {
+                log.push({ date: today, actividad: activityId, completada: true });
+            }
+
+            localStorage.setItem('crecimientoActividades', JSON.stringify(log));
+            renderGrowthGrid();
+            renderGrowthWeeklyLog();
+        }
+
+        function renderGrowthGrid() {
+            const container = document.getElementById('growthGrid');
+            const today = formatDate(new Date());
+            const log = JSON.parse(localStorage.getItem('crecimientoActividades')) || [];
+            const todayDone = log.filter(e => e.date === today).map(e => e.actividad);
+            const activities = getAllActivities();
+
+            container.innerHTML = activities.map(a => `
+                <div class="growth-card ${todayDone.includes(a.id) ? 'completed' : ''}" onclick="toggleGrowthActivity('${a.id}')">
+                    <div class="growth-icon">${a.emoji}</div>
+                    <div class="growth-name">${a.nombre}</div>
+                    <div class="growth-check">&#10003;</div>
+                </div>
+            `).join('');
+        }
+
+        function renderGrowthWeeklyLog() {
+            const container = document.getElementById('growthWeeklyLog');
+            const log = JSON.parse(localStorage.getItem('crecimientoActividades')) || [];
+            const activities = getAllActivities();
+
+            const now = new Date();
+            const dayOfWeek = now.getDay();
+            const monday = new Date(now);
+            monday.setDate(now.getDate() - ((dayOfWeek + 6) % 7));
+            monday.setHours(0, 0, 0, 0);
+
+            const weekEntries = log.filter(e => new Date(e.date) >= monday);
+
+            if (weekEntries.length === 0) {
+                container.innerHTML = '<div style="text-align:center;color:#999;font-size:12px;padding:12px;">Ninguna actividad esta semana</div>';
+                return;
+            }
+
+            const grouped = {};
+            weekEntries.forEach(e => {
+                if (!grouped[e.date]) grouped[e.date] = [];
+                const act = activities.find(a => a.id === e.actividad);
+                grouped[e.date].push(act ? `${act.emoji} ${act.nombre}` : e.actividad);
+            });
+
+            const sortedDates = Object.keys(grouped).sort().reverse();
+            container.innerHTML = sortedDates.map(date =>
+                grouped[date].map(name => `
+                    <div class="growth-log-item">
+                        <span style="color:#059669;font-weight:600;">${name}</span>
+                        <span style="color:#999;font-size:11px;">${date}</span>
+                    </div>
+                `).join('')
+            ).join('');
+        }
+
+        // =============================================
+        // PENDING TASKS
+        // =============================================
+        const defaultPendientes = [
+            { id: 1, titulo: 'Hacer protocolo de titulación', prioridad: 'urgente', completado: false, fechaCreacion: formatDate(new Date()) },
+            { id: 2, titulo: 'Enviar mensaje al profesor Héctor', prioridad: 'urgente', completado: false, fechaCreacion: formatDate(new Date()) },
+            { id: 3, titulo: 'Revisar lineamientos del servicio social', prioridad: 'importante', completado: false, fechaCreacion: formatDate(new Date()) }
+        ];
+
+        function loadPendientes() {
+            let stored = localStorage.getItem('pendientes');
+            if (stored === null) {
+                localStorage.setItem('pendientes', JSON.stringify(defaultPendientes));
+                return defaultPendientes;
+            }
+            return JSON.parse(stored);
+        }
+
+        function savePendientes(list) {
+            localStorage.setItem('pendientes', JSON.stringify(list));
+        }
+
+        function addPendiente() {
+            const input = document.getElementById('newPendienteTitle');
+            const select = document.getElementById('newPendientePriority');
+            const titulo = input.value.trim();
+            if (!titulo) return;
+
+            const pendientes = loadPendientes();
+            const maxId = pendientes.reduce((max, p) => Math.max(max, p.id), 0);
+            pendientes.push({
+                id: maxId + 1,
+                titulo,
+                prioridad: select.value,
+                completado: false,
+                fechaCreacion: formatDate(new Date())
+            });
+
+            savePendientes(pendientes);
+            input.value = '';
+            renderPendientes();
+        }
+
+        function togglePendiente(id) {
+            const pendientes = loadPendientes();
+            const p = pendientes.find(p => p.id === id);
+            if (p) p.completado = !p.completado;
+            savePendientes(pendientes);
+            renderPendientes();
+        }
+
+        function deletePendiente(id) {
+            let pendientes = loadPendientes();
+            pendientes = pendientes.filter(p => p.id !== id);
+            savePendientes(pendientes);
+            renderPendientes();
+        }
+
+        function renderPendientes() {
+            const container = document.getElementById('pendientesList');
+            const pendientes = loadPendientes();
+
+            const priorityOrder = { urgente: 0, importante: 1, normal: 2 };
+            const sorted = [...pendientes].sort((a, b) => {
+                if (a.completado !== b.completado) return a.completado ? 1 : -1;
+                return (priorityOrder[a.prioridad] || 2) - (priorityOrder[b.prioridad] || 2);
+            });
+
+            const priorityLabels = { urgente: '🔴', importante: '🟡', normal: '⚪' };
+
+            container.innerHTML = sorted.map(p => `
+                <div class="pending-item priority-${p.prioridad} ${p.completado ? 'done' : ''}">
+                    <div class="pending-priority-dot ${p.prioridad}"></div>
+                    <div class="pending-check" onclick="togglePendiente(${p.id})">&#10003;</div>
+                    <div class="pending-title">${p.titulo}</div>
+                    <div class="pending-date">${p.fechaCreacion}</div>
+                    ${p.completado ? `<button class="pending-delete" onclick="deletePendiente(${p.id})" title="Eliminar">&#10005;</button>` : ''}
+                </div>
+            `).join('') || '<div style="text-align:center;color:#999;font-size:13px;padding:20px;">Sin pendientes</div>';
+        }
+
+        // =============================================
+        // SHOPPING LIST
+        // =============================================
+        const shoppingData = [
+            { cat: 'proteinas', catName: '🥩 Proteínas', catClass: 'cat-proteinas', items: [
+                { id: 'huevos', nombre: 'Huevos', cantidad: '2 cartones de 18' },
+                { id: 'claras', nombre: 'Claras líquidas (opcional)', cantidad: '1 litro' },
+                { id: 'pechuga_pollo', nombre: 'Pechuga de pollo', cantidad: '~2.5 kg' },
+                { id: 'pescado', nombre: 'Filete de pescado', cantidad: '~1 kg' },
+                { id: 'res_magra', nombre: 'Res magra', cantidad: '~500g' },
+                { id: 'atun_lata', nombre: 'Atún en lata (en agua)', cantidad: '5-7 latas' },
+                { id: 'pavo', nombre: 'Pechuga de pavo', cantidad: '~400g' }
+            ]},
+            { cat: 'carbohidratos', catName: '🍚 Carbohidratos', catClass: 'cat-carbohidratos', items: [
+                { id: 'arroz', nombre: 'Arroz', cantidad: '~500g' },
+                { id: 'pan_integral', nombre: 'Pan integral tostado', cantidad: '1 paquete' },
+                { id: 'avena', nombre: 'Avena en hojuelas', cantidad: '~500g' },
+                { id: 'platanos', nombre: 'Plátanos', cantidad: '7 piezas' }
+            ]},
+            { cat: 'frutas', catName: '🥦 Frutas y Verduras', catClass: 'cat-frutas', items: [
+                { id: 'manzanas', nombre: 'Manzanas grandes', cantidad: '7 piezas' },
+                { id: 'aguacates', nombre: 'Aguacates', cantidad: '4 piezas' },
+                { id: 'limones', nombre: 'Limones', cantidad: '7-8 piezas' },
+                { id: 'brocoli', nombre: 'Brócoli', cantidad: '~1.5 kg' },
+                { id: 'calabacitas', nombre: 'Calabacitas', cantidad: '~1 kg' },
+                { id: 'espinacas', nombre: 'Espinacas', cantidad: '1 bolsa ~300g' },
+                { id: 'hongos', nombre: 'Hongos / Champiñones', cantidad: '1 charola ~250g' },
+                { id: 'lechuga', nombre: 'Lechuga', cantidad: '2 piezas' },
+                { id: 'pepino', nombre: 'Pepino', cantidad: '4-5 piezas' },
+                { id: 'jitomate', nombre: 'Jitomate', cantidad: '6-7 piezas' }
+            ]},
+            { cat: 'despensa', catName: '🏪 Despensa', catClass: 'cat-despensa', items: [
+                { id: 'cafe', nombre: 'Café (molido o grano)', cantidad: '~200g' },
+                { id: 'te_verde', nombre: 'Té verde', cantidad: '1 caja' },
+                { id: 'aceite_oliva', nombre: 'Aceite de oliva extra virgen', cantidad: '1 botella' },
+                { id: 'almendras', nombre: 'Almendras o cacahuates naturales', cantidad: '~150g' },
+                { id: 'canela', nombre: 'Canela en polvo', cantidad: '1 frasco' }
+            ]},
+            { cat: 'suplementos', catName: '💊 Suplementos (mensual)', catClass: 'cat-suplementos', items: [
+                { id: 'creatina', nombre: 'Creatina monohidratada', cantidad: 'según stock' },
+                { id: 'zinc', nombre: 'Zinc 50mg', cantidad: 'según stock' },
+                { id: 'vitamina_d3k2', nombre: 'Vitamina D3 + K2', cantidad: 'según stock' },
+                { id: 'magnesio', nombre: 'Citrato de Magnesio 400mg', cantidad: 'según stock' }
+            ]}
+        ];
+
+        function getShoppingWeekKey() {
+            const now = new Date();
+            const dayOfWeek = now.getDay();
+            const monday = new Date(now);
+            monday.setDate(now.getDate() - ((dayOfWeek + 6) % 7));
+            return 'shopping_' + formatDate(monday);
+        }
+
+        function loadShoppingState() {
+            const key = getShoppingWeekKey();
+            return JSON.parse(localStorage.getItem(key)) || {};
+        }
+
+        function saveShoppingState(state) {
+            const key = getShoppingWeekKey();
+            localStorage.setItem(key, JSON.stringify(state));
+        }
+
+        function toggleShoppingItem(itemId) {
+            const state = loadShoppingState();
+            state[itemId] = !state[itemId];
+            saveShoppingState(state);
+            renderShopping();
+        }
+
+        function resetShopping() {
+            const key = getShoppingWeekKey();
+            localStorage.removeItem(key);
+            renderShopping();
+        }
+
+        function renderShopping() {
+            const container = document.getElementById('shoppingCategories');
+            const state = loadShoppingState();
+
+            let totalItems = 0;
+            let boughtItems = 0;
+
+            let html = '';
+            shoppingData.forEach(cat => {
+                let catBought = 0;
+                const itemsHtml = cat.items.map(item => {
+                    totalItems++;
+                    const bought = !!state[item.id];
+                    if (bought) { boughtItems++; catBought++; }
+                    return `
+                        <div class="shopping-item ${bought ? 'bought' : ''}" onclick="toggleShoppingItem('${item.id}')">
+                            <div class="shop-check">&#10003;</div>
+                            <span class="shopping-item-name">${item.nombre}</span>
+                            <span class="shopping-item-qty">${item.cantidad}</span>
+                        </div>
+                    `;
+                }).join('');
+
+                html += `
+                    <div class="shopping-category ${cat.catClass}">
+                        <div class="shopping-category-header">
+                            ${cat.catName}
+                            <span class="shopping-category-count">${catBought}/${cat.items.length}</span>
+                        </div>
+                        <div class="shopping-items">${itemsHtml}</div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+
+            const pct = totalItems > 0 ? Math.round((boughtItems / totalItems) * 100) : 0;
+            document.getElementById('shoppingProgressFill').style.width = pct + '%';
+            document.getElementById('shoppingProgressText').textContent = boughtItems + '/' + totalItems;
+
+            const badge = document.getElementById('shoppingWeekBadge');
+            if (pct === 100) {
+                badge.className = 'shopping-week-badge complete';
+                badge.textContent = '✅ Despensa completa';
+            } else if (boughtItems > 0) {
+                badge.className = 'shopping-week-badge pending';
+                badge.textContent = '🛒 En progreso';
+            } else {
+                badge.className = 'shopping-week-badge pending';
+                badge.textContent = '📋 Pendiente';
+            }
+        }
+
+        // =============================================
+        // INITIALIZATION
+        // =============================================
         document.getElementById('weightDate').valueAsDate = new Date();
+
+        currentDayMode = detectDayMode();
+        applyDayMode();
+
+        loadMealStates();
+        renderWorkSchedule();
+        loadSiestaState();
+        renderSiestaHistory();
+        renderGrowthGrid();
+        renderGrowthWeeklyLog();
+        renderPendientes();
+        renderShopping();
+
         updateDisplay();
     </script>
 </body>
